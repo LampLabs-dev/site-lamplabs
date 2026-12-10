@@ -29,6 +29,16 @@
     link.addEventListener("click", () => setNavOpen(false));
   });
 
+  // #topo is the sticky header, so jumping to it never scrolls the page
+  document.querySelectorAll('a[href="#topo"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      setNavOpen(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      history.replaceState(null, "", location.pathname + location.search);
+    });
+  });
+
   const floatCta = document.querySelector(".float-cta");
 
   const onScroll = () => {
