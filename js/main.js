@@ -29,13 +29,15 @@
     link.addEventListener("click", () => setNavOpen(false));
   });
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      header?.classList.toggle("is-scrolled", window.scrollY > 12);
-    },
-    { passive: true }
-  );
+  const floatCta = document.querySelector(".float-cta");
+
+  const onScroll = () => {
+    header?.classList.toggle("is-scrolled", window.scrollY > 12);
+    floatCta?.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.6);
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
