@@ -1,0 +1,6 @@
+# Site estático na Cloudflare (Workers + assets). Sem build.
+name = "site-lamplabs"
+compatibility_date = "2024-11-12"
+
+[assets]
+directory = "./"
