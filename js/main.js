@@ -39,17 +39,67 @@
     });
   });
 
-  const floatCta = document.querySelector(".float-cta");
-
   const onScroll = () => {
     header?.classList.toggle("is-scrolled", window.scrollY > 12);
-    floatCta?.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.6);
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Opacity-only fade, so it also runs with reduced motion; it stops on its own
+  // because auto-changing content can't run indefinitely without a pause control.
+  const heroVisual = document.querySelector(".hero-visual");
+  if (heroVisual) {
+    const groups = [...heroVisual.querySelectorAll(".mock-screen, .mock-name, .mock-dots")];
+    const total = groups[0]?.children.length ?? 0;
+    let current = 0;
+    let swaps = 0;
+    let timer;
+
+    const show = (index) => {
+      current = (index + total) % total;
+      groups.forEach((group) => {
+        [...group.children].forEach((el, i) => {
+          el.classList.toggle("is-current", i === current);
+          el.setAttribute("aria-hidden", String(i !== current));
+        });
+      });
+    };
+
+    const step = (delta) => {
+      clearInterval(timer);
+      show(current + delta);
+    };
+
+    heroVisual.querySelectorAll("[data-step]").forEach((button) => {
+      button.addEventListener("click", () => step(Number(button.dataset.step)));
+    });
+
+    let startX = null;
+    heroVisual.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "mouse") startX = event.clientX;
+    });
+    heroVisual.addEventListener("pointerup", (event) => {
+      if (startX === null) return;
+      const dx = event.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+    });
+    heroVisual.addEventListener("pointercancel", () => {
+      startX = null;
+    });
+
+    if (total > 1) {
+      timer = setInterval(() => {
+        if (document.hidden) return;
+        show((current + 1) % total);
+        swaps += 1;
+        if (swaps >= total * 3) clearInterval(timer);
+      }, 4500);
+    }
+  }
 
   if (!reduceMotion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(

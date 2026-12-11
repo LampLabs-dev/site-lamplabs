@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lamplabs-dev.github.io/site-lamplabs/sitemap.xml
