@@ -821,6 +821,16 @@ ul, ol {
   background: var(--bg-card);
 }
 
+.included .included-more {
+  background:
+    radial-gradient(ellipse 80% 80% at 0% 0%, rgba(212, 175, 55, 0.12), transparent 70%),
+    var(--bg-card);
+}
+
+.included-more h3 {
+  color: var(--gold);
+}
+
 .included h3 {
   font-size: 1.3rem;
   margin-bottom: 0.35rem;
@@ -942,135 +952,82 @@ ul, ol {
   font-size: 0.98rem;
 }
 
-/* ---------- Preço ---------- */
+/* ---------- Orçamento ---------- */
 
-.pricing {
-  margin-top: 3.5rem;
+.quote-box {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding: 2rem;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse 60% 120% at 0% 0%, rgba(212, 175, 55, 0.12), transparent 70%),
+    var(--bg-card);
 }
 
-.pricing-title {
-  font-size: clamp(1.6rem, 3.5vw, 2rem);
-  margin-bottom: 1.25rem;
+.quote-head h3 {
+  font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+  margin-bottom: 0.35rem;
 }
 
-.pricing-plans {
+.quote-head p {
+  color: var(--text-muted);
+}
+
+.quote-parts {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: stretch;
   gap: 1rem;
 }
 
-.plan {
-  padding: 1.6rem 1.5rem 1.5rem;
+.quote-part {
+  padding: 1.25rem 1.3rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-card);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
 }
 
-.plan--main {
-  border-color: var(--gold-line);
-  background:
-    radial-gradient(ellipse 80% 60% at 0% 0%, rgba(212, 175, 55, 0.14), transparent 70%),
-    var(--bg-card);
-}
-
-.plan-when {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 1rem;
+.quote-when {
+  margin-bottom: 0.4rem;
   color: var(--gold);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.plan-step {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 1px solid var(--gold-line);
-  border-radius: 50%;
-  background: var(--gold-soft);
-  font-size: 0.78rem;
-}
-
-.plan-price {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.45rem;
-  color: var(--text-muted);
-}
-
-.plan-from {
-  font-size: 0.9rem;
-}
-
-.plan-price strong {
+.quote-part h4 {
+  margin: 0 0 0.35rem;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5vw, 3.1rem);
+  font-size: 1.45rem;
   font-weight: 600;
-  line-height: 1;
-  color: var(--text);
+  line-height: 1.15;
 }
 
-.plan-per {
-  margin-left: -0.3rem;
-  font-size: 1rem;
-}
-
-.plan-what {
-  margin: 0.4rem 0 1.15rem;
-  font-weight: 500;
-}
-
-.plan-list {
-  display: grid;
-  gap: 0.55rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--border);
-}
-
-.plan-list li {
-  display: flex;
-  gap: 0.55rem;
+.quote-part p:last-child {
   color: var(--text-muted);
   font-size: 0.92rem;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
-.plan-list li::before {
-  content: "";
-  width: 0.9rem;
-  height: 0.9rem;
-  margin-top: 0.22rem;
-  flex-shrink: 0;
-  background: var(--gold);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-
-.pricing-plus {
+.quote-plus {
   align-self: center;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border: 1px solid var(--gold-line);
   border-radius: 50%;
-  background: var(--bg-elevated);
+  background: var(--bg-card);
   color: var(--gold);
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   font-weight: 300;
 }
 
-.pricing-note {
-  margin-top: 1.25rem;
-  color: var(--text-muted);
-  font-size: 0.92rem;
+.quote-box > .btn {
+  justify-self: start;
 }
 
 /* ---------- CTA final ---------- */
@@ -1216,12 +1173,39 @@ ul, ol {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
+  /* a borda do próximo card fica visível pra indicar que dá pra arrastar */
   .niche-grid {
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    gap: 0.85rem;
+    margin-inline: -1.25rem;
+    padding: 0.25rem 1.25rem 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .niche-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .niche-grid > .niche {
+    flex: 0 0 46%;
+    scroll-snap-align: start;
+  }
+
+  .niche-grid > .niche.reveal {
+    opacity: 1;
+    transform: none;
   }
 
   .included {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .included .included-more {
+    grid-column: 1 / -1;
   }
 
   .faq-layout {
@@ -1302,65 +1286,90 @@ ul, ol {
     width: 100%;
   }
 
-  /* a borda do próximo card fica visível pra indicar que dá pra arrastar */
   .niche-grid {
-    display: flex;
-    gap: 0.85rem;
     margin-inline: -0.875rem;
-    padding: 0.25rem 0.875rem 1rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    padding-inline: 0.875rem;
     scroll-padding-inline: 0.875rem;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-
-  .niche-grid::-webkit-scrollbar {
-    display: none;
   }
 
   .niche-grid > .niche {
-    flex: 0 0 84%;
-    scroll-snap-align: start;
-  }
-
-  .niche-grid > .niche.reveal {
-    opacity: 1;
-    transform: none;
+    flex-basis: 84%;
   }
 
   .included li {
-    padding: 1.15rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.95rem 0.9rem;
   }
 
   .included .icon-wrap {
-    width: 2.4rem;
-    height: 2.4rem;
-    margin-bottom: 0.8rem;
+    flex-shrink: 0;
+    width: 2.2rem;
+    height: 2.2rem;
+    margin: 0;
+    border-radius: 10px;
+  }
+
+  .included .icon-wrap .icon {
+    width: 1.15rem;
+    height: 1.15rem;
   }
 
   .included h3 {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
+    margin: 0;
   }
 
   .included p {
-    font-size: 0.86rem;
+    display: none;
   }
 
-  .pricing-plans {
+  .included .included-more {
+    flex-wrap: wrap;
+  }
+
+  .included-more p {
+    display: block;
+    flex-basis: 100%;
+    font-size: 0.88rem;
+  }
+
+  .steps {
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    column-gap: 0.75rem;
+    padding: 1.1rem 0;
+  }
+
+  .step .step-label {
+    grid-row: span 2;
+    margin: 0;
+    font-size: 1.9rem;
+  }
+
+  .quote-box {
+    padding: 1.5rem 1.1rem;
+  }
+
+  .quote-parts {
     grid-template-columns: 1fr;
     gap: 0;
   }
 
-  .pricing-plus {
+  .quote-plus {
     justify-self: center;
-    margin: -0.6rem 0;
+    margin: -0.55rem 0;
     position: relative;
     z-index: 1;
   }
 
-  .plan {
-    padding: 1.4rem 1.2rem 1.3rem;
+  .quote-box > .btn {
+    justify-self: stretch;
   }
 
   .cta-trust {
@@ -1371,7 +1380,7 @@ ul, ol {
 
 @media (min-width: 901px) {
   .steps {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
   }
 }
